@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#003d5c"/>
+      <stop offset="55%" stop-color="#006699"/>
+      <stop offset="100%" stop-color="#004d73"/>
+    </linearGradient>
+    <linearGradient id="hexFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4db3e6"/>
+      <stop offset="50%" stop-color="#1a8fc2"/>
+      <stop offset="100%" stop-color="#006699"/>
+    </linearGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#bg)"/>
+  <g transform="translate(1920,1080)" opacity="0.92">
+    <polygon points="0,-320 277,-160 277,160 0,320 -277,160 -277,-160"
+             fill="url(#hexFill)" stroke="#e6f4fa" stroke-width="18" stroke-linejoin="round"/>
+  </g>
+  <text x="1920" y="1680" text-anchor="middle"
+        font-family="sans-serif" font-size="96" font-weight="600"
+        fill="#e6f4fa">CodericOS</text>
+</svg>
