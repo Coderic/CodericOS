@@ -1,9 +1,9 @@
 # Paquetes propios
 
-Los SPECS, SOURCES y el canal DNF viven en el repositorio público [Coderic/codericos-packages](https://github.com/Coderic/codericos-packages).
+Este metaproyecto de distro no contiene SPECS ni SOURCES.
+
+Los SPECS, SOURCES y el canal DNF viven en el repositorio público [Coderic/coderic-packages](https://github.com/Coderic/coderic-packages).
 
 Canal:
 
-`https://oss.coderic.org/codericos-packages/45/$basearch/`
-
-Este directorio ya no contiene SPECS ni SOURCES.
+`https://oss.coderic.org/coderic-packages/45/$basearch/`
