@@ -27,5 +27,45 @@ cp -a "${rpms[@]}" "$ARCH_DIR/"
 createrepo_c "$ARCH_DIR"
 touch "$PAGES_DIR/.nojekyll"
 cp -a "$REPO_FILE" "$PAGES_DIR/coderic.repo"
+cat > "$PAGES_DIR/index.html" <<EOF
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodericOS — repositorio DNF</title>
+</head>
+<body>
+<h1>CodericOS</h1>
+<p>Repositorio DNF de paquetes propios sobre Fedora ${FEDORA_RELEASE}.</p>
+<ul>
+<li><a href="coderic.repo">coderic.repo</a> — definición del repositorio</li>
+<li><a href="${FEDORA_RELEASE}/${BASEARCH}/">${FEDORA_RELEASE}/${BASEARCH}/</a> — paquetes y metadatos</li>
+</ul>
+<p>baseurl: <code>https://oss.coderic.org/CodericOS/${FEDORA_RELEASE}/\$basearch/</code></p>
+</body>
+</html>
+EOF
+{
+  echo '<!DOCTYPE html>'
+  echo '<html lang="es">'
+  echo '<head>'
+  echo '<meta charset="utf-8">'
+  echo '<meta name="viewport" content="width=device-width, initial-scale=1">'
+  echo "<title>CodericOS ${FEDORA_RELEASE}/${BASEARCH}</title>"
+  echo '</head>'
+  echo '<body>'
+  echo "<h1>CodericOS ${FEDORA_RELEASE}/${BASEARCH}</h1>"
+  echo '<ul>'
+  echo '<li><a href="repodata/repomd.xml">repodata/repomd.xml</a></li>'
+  for rpm in "$ARCH_DIR"/*.rpm; do
+    name="$(basename "$rpm")"
+    echo "<li><a href=\"${name}\">${name}</a></li>"
+  done
+  echo '</ul>'
+  echo '<p><a href="../../">Volver al índice</a></p>'
+  echo '</body>'
+  echo '</html>'
+} > "$ARCH_DIR/index.html"
 echo "Pages tree en $PAGES_DIR"
 find "$PAGES_DIR" -maxdepth 3 -type f | sort
