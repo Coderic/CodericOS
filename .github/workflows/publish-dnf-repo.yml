@@ -1,0 +1,44 @@
+name: Publish DNF repo
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "rpm/**"
+      - "scripts/build-rpms.sh"
+      - "scripts/build-repo.sh"
+      - ".github/workflows/publish-dnf-repo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-dnf-repo
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build RPMs and Pages tree
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            -e COMPOSE_DIR=/work/out/compose \
+            fedora:45 \
+            bash -lc 'dnf -y install rpm-build createrepo_c && ./scripts/build-rpms.sh && ./scripts/build-repo.sh'
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: out/compose/pages
+          force_orphan: true
+          enable_jekyll: false
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com

@@ -1,6 +1,5 @@
 [coderic]
 name=CodericOS — paquetes propios
-baseurl=https://coderic.dev/os/45/$basearch/
-enabled=0
+baseurl=https://oss.coderic.org/CodericOS/45/$basearch/
+enabled=1
 gpgcheck=0
-# Hello World: el repo propio se activa cuando haya espejo público.
