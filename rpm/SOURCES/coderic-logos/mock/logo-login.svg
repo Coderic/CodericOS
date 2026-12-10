@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="hexFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4db3e6"/>
+      <stop offset="50%" stop-color="#1a8fc2"/>
+      <stop offset="100%" stop-color="#006699"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(128,128)">
+    <polygon points="0,-100 87,-50 87,50 0,100 -87,50 -87,-50"
+             fill="url(#hexFill)" stroke="#003d5c" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -8,7 +8,9 @@ No es ProdaricOS. No es el framework `prodaric-framework`. Las ediciones de empr
 
 ## Workstation (Hello World)
 
-Primera imagen: estación de desarrollo con GNOME (base Fedora Workstation 45), `git` y `podman`. La identidad Hello World (`NAME=CodericOS`, `ID=codericos`) se escribe en el kickstart `%post`. Los RPM `coderic-release` y `coderic-repos` están en `rpm/` para el remix formal.
+Primera imagen: estación de desarrollo con GNOME (base Fedora Workstation 45), `git` y `podman`. La identidad Hello World (`NAME=CodericOS`, `ID=codericos`) se escribe en el kickstart `%post`. Los RPM `coderic-release`, `coderic-repos` y `coderic-logos` están en `rpm/` para el remix formal.
+
+El paquete `coderic-logos` lleva wallpaper, logos de GDM/login y tema GRUB. Los archivos bajo `rpm/SOURCES/coderic-logos/mock/` son **mock** (placeholders de diseño); las rutas de instalación (`/usr/share/backgrounds/codericos/`, `/usr/share/codericos/pixmaps/`, `/usr/share/grub/themes/codericos/`) son estables y no se sustituye `fedora-logos`.
 
 ```bash
 ./scripts/build-rpms.sh
