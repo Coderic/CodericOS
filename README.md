@@ -21,6 +21,14 @@ El paquete `coderic-logos` lleva wallpaper, logos de GDM/login y tema GRUB. Los 
 
 La ISO queda en `out/` (ignorada por git) y en `/var/tmp/codericos-compose/`.
 
+## Repositorio DNF
+
+Canal público de paquetes propios:
+
+`https://oss.coderic.org/CodericOS/45/$basearch/`
+
+Tras `./scripts/build-rpms.sh` y `./scripts/build-repo.sh`, el árbol listo para GitHub Pages queda en `$COMPOSE_DIR/pages` (`45/x86_64/`, `.nojekyll`, `coderic.repo`). El workflow `.github/workflows/publish-dnf-repo.yml` publica esa salida en la rama `gh-pages`.
+
 ## Estado
 
-Hello World Workstation en composición. Sin descarga pública.
+Hello World Workstation en composición. Repo DNF en GitHub Pages bajo oss.coderic.org/CodericOS/.
