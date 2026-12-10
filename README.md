@@ -27,7 +27,7 @@ Canal público de paquetes propios:
 
 `https://oss.coderic.org/CodericOS/45/$basearch/`
 
-Tras `./scripts/build-rpms.sh` y `./scripts/build-repo.sh`, el árbol listo para GitHub Pages queda en `$COMPOSE_DIR/pages` (`45/x86_64/`, `.nojekyll`, `coderic.repo`). El workflow `.github/workflows/publish-dnf-repo.yml` publica esa salida en la rama `gh-pages`.
+Tras `./scripts/build-rpms.sh` y `./scripts/build-repo.sh`, el árbol listo para GitHub Pages queda en `$COMPOSE_DIR/pages` (`index.html`, `45/x86_64/`, `.nojekyll`, `coderic.repo`). El workflow `.github/workflows/publish-dnf-repo.yml` publica esa salida en la rama `gh-pages`. La raíz `https://oss.coderic.org/CodericOS/` sirve el índice; el canal DNF sigue en `https://oss.coderic.org/CodericOS/45/$basearch/`.
 
 ## Estado
 
