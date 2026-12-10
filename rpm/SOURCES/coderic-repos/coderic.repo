@@ -1,5 +1,0 @@
-[coderic]
-name=CodericOS — paquetes propios
-baseurl=https://oss.coderic.org/CodericOS/45/$basearch/
-enabled=1
-gpgcheck=0

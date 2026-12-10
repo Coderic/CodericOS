@@ -8,13 +8,11 @@ No es ProdaricOS. No es el framework `prodaric-framework`. Las ediciones de empr
 
 ## Workstation (Hello World)
 
-Primera imagen: estación de desarrollo con GNOME (base Fedora Workstation 45), `git` y `podman`. La identidad Hello World (`NAME=CodericOS`, `ID=codericos`) se escribe en el kickstart `%post`. Los RPM `coderic-release`, `coderic-repos` y `coderic-logos` están en `rpm/` para el remix formal.
+Primera imagen: estación de desarrollo con GNOME (base Fedora Workstation 45), `git` y `podman`. La identidad Hello World (`NAME=CodericOS`, `ID=codericos`) se escribe en el kickstart `%post`.
 
-El paquete `coderic-logos` lleva wallpaper, logos de GDM/login y tema GRUB. Los archivos bajo `rpm/SOURCES/coderic-logos/mock/` son **mock** (placeholders de diseño); las rutas de instalación (`/usr/share/backgrounds/codericos/`, `/usr/share/codericos/pixmaps/`, `/usr/share/grub/themes/codericos/`) son estables y no se sustituye `fedora-logos`.
+Los RPM de marca propios (`coderic-release`, `coderic-repos`, `coderic-logos`) y el canal DNF viven en [Coderic/codericos-packages](https://github.com/Coderic/codericos-packages), no en este repositorio.
 
 ```bash
-./scripts/build-rpms.sh
-./scripts/build-repo.sh
 ./scripts/compose-workstation.sh
 ./scripts/verify-iso.sh out/CodericOS-Workstation-45-HelloWorld.iso
 ```
@@ -23,12 +21,14 @@ La ISO queda en `out/` (ignorada por git) y en `/var/tmp/codericos-compose/`.
 
 ## Repositorio DNF
 
-Canal público de paquetes propios:
+Canal público de paquetes propios (repo separado):
 
-`https://oss.coderic.org/CodericOS/45/$basearch/`
+`https://oss.coderic.org/codericos-packages/45/$basearch/`
 
-Tras `./scripts/build-rpms.sh` y `./scripts/build-repo.sh`, el árbol listo para GitHub Pages queda en `$COMPOSE_DIR/pages` (`index.html`, `45/x86_64/`, `.nojekyll`, `coderic.repo`). El workflow `.github/workflows/publish-dnf-repo.yml` publica esa salida en la rama `gh-pages`. La raíz `https://oss.coderic.org/CodericOS/` sirve el índice; el canal DNF sigue en `https://oss.coderic.org/CodericOS/45/$basearch/`.
+Índice: [https://oss.coderic.org/codericos-packages/](https://oss.coderic.org/codericos-packages/)
+
+Fuentes y CI del canal: [Coderic/codericos-packages](https://github.com/Coderic/codericos-packages).
 
 ## Estado
 
-Hello World Workstation en composición. Repo DNF en GitHub Pages bajo oss.coderic.org/CodericOS/.
+Hello World Workstation en composición. Repo DNF en [codericos-packages](https://github.com/Coderic/codericos-packages).
