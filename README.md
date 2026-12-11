@@ -15,7 +15,7 @@ Estación de desarrollo con GNOME (base Fedora Workstation 45), `git` y `podman`
 | Producto | Coderic OS Workstation |
 | Archivo ISO | `CodericOS-Workstation-45.iso` (nombre de archivo del pipeline; el producto visible es Coderic OS) |
 | Identidad del sistema (`os-release` / RPM) | `NAME="Coderic OS"`, `ID=coderic`, hostname `coderic`; Vendor RPM: Coderic Corporation |
-| Namespace de descarga (R2) | `coderic` → `download.coderic.org/coderic/45/Workstation/…` |
+| Namespace de descarga (R2) | `coderic` → `download.coderic.org/coderic/45/Workstation/latest/…` |
 
 `ID=coderic` es la identidad del SO y el namespace de la casa.
 
