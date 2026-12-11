@@ -65,9 +65,9 @@ echo 'File created by kickstart. See systemd-update-done.service(8).' \
   | tee /etc/.updated >/var/.updated
 rpm -q coderic-release coderic-repos coderic-logos
 rpm -q fedora-logos && exit 1 || true
-test -f /usr/share/codericos/pixmaps/logo-gdm.svg
+test -f /usr/share/coderic/pixmaps/logo-gdm.svg
 test -f /usr/share/plymouth/themes/spinner/watermark.png
-grep -q logo-gdm.svg /usr/share/glib-2.0/schemas/zz60-codericos-background.gschema.override
+grep -q logo-gdm.svg /usr/share/glib-2.0/schemas/zz60-coderic-background.gschema.override
 grep -E '^(NAME|ID|VARIANT)=' /usr/lib/os-release
 command -v git
 command -v podman

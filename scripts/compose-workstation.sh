@@ -3,7 +3,7 @@
 # (o 1 si no hay ISO). Escribe COMPOSE_DIR/compose.status con ese código.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-COMPOSE_DIR="${COMPOSE_DIR:-/var/tmp/codericos-compose}"
+COMPOSE_DIR="${COMPOSE_DIR:-/var/tmp/coderic-compose}"
 KS_SRC="$ROOT/kickstart/workstation.ks"
 RES="$COMPOSE_DIR/results"
 TMP="$COMPOSE_DIR/tmp"
@@ -58,7 +58,7 @@ umount_compose_trees
 if [[ -e "$RES" ]] || [[ -e "$TMP" ]]; then
   if ! sudo rm -rf "$RES" "$TMP"; then
     echo "No se pudo limpiar $RES o $TMP (¿montaje residual?)." >&2
-    mount | grep -E "codericos-compose|/mnt/sysimage|/mnt/sysroot" || true
+    mount | grep -E "coderic-compose|/mnt/sysimage|/mnt/sysroot" || true
     write_status 1
     exit 1
   fi

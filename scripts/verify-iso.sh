@@ -2,7 +2,7 @@
 # Extrae el squashfs de la ISO live y comprueba identidad, repo, logos y RPM.
 set -euo pipefail
 ISO="${1:?uso: verify-iso.sh ruta.iso}"
-EXPECT_NAME="${EXPECT_NAME:-CodericOS}"
+EXPECT_NAME="${EXPECT_NAME:-Coderic OS}"
 EXPECT_ID="${EXPECT_ID:-coderic}"
 MNT="$(mktemp -d)"
 SQ="$(mktemp -d)"
@@ -21,10 +21,10 @@ fi
 sudo unsquashfs -d "$SQ/root" "$SQUASH" \
   usr/lib/os-release \
   etc/yum.repos.d/coderic.repo \
-  usr/share/backgrounds/codericos \
-  usr/share/codericos/pixmaps \
+  usr/share/backgrounds/coderic \
+  usr/share/coderic/pixmaps \
   usr/share/plymouth/themes/spinner/watermark.png \
-  usr/share/glib-2.0/schemas/zz60-codericos-background.gschema.override \
+  usr/share/glib-2.0/schemas/zz60-coderic-background.gschema.override \
   usr/lib/sysimage/rpm \
   var/lib/rpm >/dev/null
 ROOT="$SQ/root"
@@ -36,12 +36,12 @@ grep -q '^VARIANT="Workstation"' "$OS"
 echo "os-release OK ($EXPECT_NAME / $EXPECT_ID)"
 test -f "$ROOT/etc/yum.repos.d/coderic.repo"
 echo "coderic.repo OK"
-test -e "$ROOT/usr/share/backgrounds/codericos/wallpaper.svg" \
-  || test -e "$ROOT/usr/share/backgrounds/codericos/wallpaper.png"
-test -f "$ROOT/usr/share/codericos/pixmaps/logo-gdm.svg"
+test -e "$ROOT/usr/share/backgrounds/coderic/wallpaper.svg" \
+  || test -e "$ROOT/usr/share/backgrounds/coderic/wallpaper.png"
+test -f "$ROOT/usr/share/coderic/pixmaps/logo-gdm.svg"
 test -f "$ROOT/usr/share/plymouth/themes/spinner/watermark.png"
 grep -q logo-gdm.svg \
-  "$ROOT/usr/share/glib-2.0/schemas/zz60-codericos-background.gschema.override"
+  "$ROOT/usr/share/glib-2.0/schemas/zz60-coderic-background.gschema.override"
 echo "coderic-logos OK"
 RPM_ROOT_ARGS=(--root "$ROOT")
 if [[ -d "$ROOT/usr/lib/sysimage/rpm" ]]; then

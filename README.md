@@ -12,9 +12,9 @@ Estación de desarrollo con GNOME (base Fedora Workstation 45), `git` y `podman`
 
 | Qué | Valor |
 | --- | --- |
-| Producto | CodericOS Workstation |
-| Archivo ISO | `CodericOS-Workstation-45.iso` |
-| Identidad del sistema (`os-release` / RPM) | `NAME=CodericOS`, `ID=coderic`, hostname `coderic` |
+| Producto | Coderic OS Workstation |
+| Archivo ISO | `CodericOS-Workstation-45.iso` (nombre de archivo del pipeline; el producto visible es Coderic OS) |
+| Identidad del sistema (`os-release` / RPM) | `NAME="Coderic OS"`, `ID=coderic`, hostname `coderic`; Vendor RPM: Coderic Corporation |
 | Namespace de descarga (R2) | `coderic` → `download.coderic.org/coderic/45/Workstation/…` |
 
 `ID=coderic` es la identidad del SO y el namespace de la casa.
@@ -33,7 +33,7 @@ CODERIC_LOCAL_REPO=/var/tmp/coderic-packages-compose/pages/45/x86_64 \
   ./scripts/install-qemu.sh
 ```
 
-- Compose: ISO `out/CodericOS-Workstation-45.iso` (ignorada por git) y trabajo en `/var/tmp/codericos-compose/`. `CODERIC_LOCAL_REPO` sirve RPM locales al guest qemu cuando el canal público aún no los tiene.
+- Compose: ISO `out/CodericOS-Workstation-45.iso` (ignorada por git) y trabajo en `/var/tmp/coderic-compose/`. `CODERIC_LOCAL_REPO` sirve RPM locales al guest qemu cuando el canal público aún no los tiene.
 - `verify-iso.sh`: os-release, `coderic.repo`, logos (GDM/Plymouth), ausencia de `fedora-logos` y RPM en el squashfs.
 - `install-qemu.sh`: Anaconda con netinst + `kickstart/install-disk.ks` → `out/CodericOS-dev.qcow2` (Anaconda no toma kickstart desde ISO live).
 
