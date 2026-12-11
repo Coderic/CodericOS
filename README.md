@@ -14,10 +14,10 @@ Estación de desarrollo con GNOME (base Fedora Workstation 45), `git` y `podman`
 | --- | --- |
 | Producto | CodericOS Workstation |
 | Archivo ISO | `CodericOS-Workstation-45.iso` |
-| Identidad del sistema (`os-release` / RPM) | `NAME=CodericOS`, `ID=codericos` |
+| Identidad del sistema (`os-release` / RPM) | `NAME=CodericOS`, `ID=coderic`, hostname `coderic` |
 | Namespace de descarga (R2) | `coderic` → `download.coderic.org/coderic/45/Workstation/…` |
 
-`ID=codericos` es la identidad del SO. El path de publicación pública es `coderic`, no `codericos`.
+`ID=coderic` es la identidad del SO y el namespace de la casa.
 
 Los SPECS y el canal viven en [Coderic/coderic-packages](https://github.com/Coderic/coderic-packages), no en este repositorio.
 

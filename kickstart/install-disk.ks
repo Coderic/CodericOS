@@ -5,11 +5,11 @@ text
 lang es_ES.UTF-8
 keyboard es
 timezone America/Caracas --utc
-network --bootproto=dhcp --device=link --activate
+network --bootproto=dhcp --device=link --activate --hostname=coderic
 firewall --enabled --service=mdns
 selinux --enforcing
 services --disabled="sshd" --enabled="NetworkManager"
-rootpw --plaintext codericos
+rootpw --plaintext coderic
 zerombr
 clearpart --all --initlabel --drives=vda
 reqpart --add-boot

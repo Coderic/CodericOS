@@ -4,12 +4,12 @@
 lang es_ES.UTF-8
 keyboard es
 timezone America/Caracas --utc
-network --bootproto=dhcp --device=link --activate
+network --bootproto=dhcp --device=link --activate --hostname=coderic
 firewall --enabled --service=mdns
 selinux --enforcing
 services --disabled="sshd" --enabled="NetworkManager,ModemManager,livesys,livesys-late"
 xconfig --startxonboot
-rootpw --plaintext codericos
+rootpw --plaintext coderic
 clearpart --all --initlabel
 reqpart
 part / --size=12288 --fstype=ext4
