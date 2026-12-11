@@ -1,16 +1,15 @@
 # CodericOS Workstation — Hello World (Fedora 45, GNOME)
-# Basada en Fedora. Identidad Hello World vía %post (os-release).
-# Los RPM coderic-release/repos quedan en el árbol para el remix formal.
+# Remix con canal DNF: coderic-release, coderic-repos, coderic-logos.
 
 lang es_ES.UTF-8
 keyboard es
 timezone America/Caracas --utc
-network --bootproto=dhcp --device=link --activate
+network --bootproto=dhcp --device=link --activate --hostname=coderic
 firewall --enabled --service=mdns
 selinux --enforcing
 services --disabled="sshd" --enabled="NetworkManager,ModemManager,livesys,livesys-late"
 xconfig --startxonboot
-rootpw --plaintext codericos
+rootpw --plaintext coderic
 clearpart --all --initlabel
 reqpart
 part / --size=12288 --fstype=ext4
@@ -19,6 +18,7 @@ shutdown
 
 url --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=fedora-45&arch=x86_64
 repo --name=updates --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=updates-released-f45&arch=x86_64
+repo --name=coderic --baseurl=https://oss.coderic.org/coderic-packages/45/$basearch/
 
 %packages
 @^workstation-product-environment
@@ -41,6 +41,10 @@ grub2
 grub2-efi
 grub2-efi-ia32
 efibootmgr
+coderic-release
+coderic-repos
+coderic-logos
+-fedora-release-identity-*
 -gnome-boxes
 %end
 
@@ -49,24 +53,6 @@ systemctl enable tmp.mount
 cat >> /etc/fstab << EOF
 vartmp   /var/tmp    tmpfs   defaults   0  0
 EOF
-cat > /usr/lib/os-release << 'EOF'
-NAME="CodericOS"
-VERSION="45 (Workstation)"
-ID=codericos
-ID_LIKE=fedora
-VERSION_ID=45
-PLATFORM_ID="platform:f45"
-PRETTY_NAME="CodericOS 45 (Workstation)"
-ANSI_COLOR="0;38;2;0;102;153"
-HOME_URL="https://coderic.dev/"
-DOCUMENTATION_URL="https://github.com/Coderic/CodericOS"
-SUPPORT_URL="https://coderic.dev/"
-BUG_REPORT_URL="https://github.com/Coderic/CodericOS/issues"
-DEFAULT_HOSTNAME="codericos"
-VARIANT="Workstation"
-VARIANT_ID=workstation
-EOF
-ln -sfn ../usr/lib/os-release /etc/os-release
 rm -f /var/lib/rpm/__db*
 rm -f /core*
 rm -f /var/lib/systemd/random-seed
@@ -75,7 +61,9 @@ rm -f /etc/machine-id
 touch /etc/machine-id
 echo 'File created by kickstart. See systemd-update-done.service(8).' \
   | tee /etc/.updated >/var/.updated
+rpm -q coderic-release coderic-repos coderic-logos
 grep -E '^(NAME|ID|VARIANT)=' /usr/lib/os-release
 command -v git
 command -v podman
+test -f /etc/yum.repos.d/coderic.repo
 %end
