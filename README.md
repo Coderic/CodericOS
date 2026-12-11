@@ -34,8 +34,10 @@ CODERIC_LOCAL_REPO=/var/tmp/coderic-packages-compose/pages/45/x86_64 \
 ```
 
 - Compose: ISO `out/CodericOS-Workstation-45.iso` (ignorada por git) y trabajo en `/var/tmp/codericos-compose/`. `CODERIC_LOCAL_REPO` sirve RPM locales al guest qemu cuando el canal público aún no los tiene.
-- `verify-iso.sh`: os-release, `coderic.repo`, logos y RPM en el squashfs.
+- `verify-iso.sh`: os-release, `coderic.repo`, logos (GDM/Plymouth), ausencia de `fedora-logos` y RPM en el squashfs.
 - `install-qemu.sh`: Anaconda con netinst + `kickstart/install-disk.ks` → `out/CodericOS-dev.qcow2` (Anaconda no toma kickstart desde ISO live).
+
+Para ver el watermark Coderic en GDM y el splash Plymouth hay que reconstruir `coderic-logos` en el canal local (`coderic-packages`: `./scripts/build-rpms.sh && ./scripts/build-repo.sh`) y **recomponer la ISO** con ese repo. El título `CodericOS-Workstation-45` solo no basta: hace falta la ISO nueva.
 
 ## Repositorio DNF
 

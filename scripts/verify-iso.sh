@@ -22,6 +22,9 @@ sudo unsquashfs -d "$SQ/root" "$SQUASH" \
   usr/lib/os-release \
   etc/yum.repos.d/coderic.repo \
   usr/share/backgrounds/codericos \
+  usr/share/codericos/pixmaps \
+  usr/share/plymouth/themes/spinner/watermark.png \
+  usr/share/glib-2.0/schemas/zz60-codericos-background.gschema.override \
   usr/lib/sysimage/rpm \
   var/lib/rpm >/dev/null
 ROOT="$SQ/root"
@@ -35,6 +38,10 @@ test -f "$ROOT/etc/yum.repos.d/coderic.repo"
 echo "coderic.repo OK"
 test -e "$ROOT/usr/share/backgrounds/codericos/wallpaper.svg" \
   || test -e "$ROOT/usr/share/backgrounds/codericos/wallpaper.png"
+test -f "$ROOT/usr/share/codericos/pixmaps/logo-gdm.svg"
+test -f "$ROOT/usr/share/plymouth/themes/spinner/watermark.png"
+grep -q logo-gdm.svg \
+  "$ROOT/usr/share/glib-2.0/schemas/zz60-codericos-background.gschema.override"
 echo "coderic-logos OK"
 RPM_ROOT_ARGS=(--root "$ROOT")
 if [[ -d "$ROOT/usr/lib/sysimage/rpm" ]]; then
@@ -44,4 +51,8 @@ elif [[ ! -d "$ROOT/var/lib/rpm" ]]; then
   exit 1
 fi
 rpm "${RPM_ROOT_ARGS[@]}" -q coderic-release coderic-repos coderic-logos
-echo "RPM coderic-* OK"
+if rpm "${RPM_ROOT_ARGS[@]}" -q fedora-logos >/dev/null 2>&1; then
+  echo "fedora-logos no debe estar instalado" >&2
+  exit 1
+fi
+echo "RPM coderic-* OK (sin fedora-logos)"
