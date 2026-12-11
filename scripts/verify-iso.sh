@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Extrae /usr/lib/os-release del squashfs de la ISO live y comprueba identidad.
+# Extrae el squashfs de la ISO live y comprueba identidad, repo, logos y RPM.
 set -euo pipefail
 ISO="${1:?uso: verify-iso.sh ruta.iso}"
 EXPECT_NAME="${EXPECT_NAME:-CodericOS}"
@@ -18,10 +18,30 @@ if [[ -z "$SQUASH" ]]; then
   ls -la "$MNT" "$MNT/LiveOS" 2>/dev/null || true
   exit 1
 fi
-sudo unsquashfs -d "$SQ/root" "$SQUASH" usr/lib/os-release >/dev/null
-OS="$SQ/root/usr/lib/os-release"
+sudo unsquashfs -d "$SQ/root" "$SQUASH" \
+  usr/lib/os-release \
+  etc/yum.repos.d/coderic.repo \
+  usr/share/backgrounds/codericos \
+  usr/lib/sysimage/rpm \
+  var/lib/rpm >/dev/null
+ROOT="$SQ/root"
+OS="$ROOT/usr/lib/os-release"
 grep -E '^(NAME|ID|VARIANT)=' "$OS"
 grep -q "^NAME=\"$EXPECT_NAME\"" "$OS"
 grep -q "^ID=$EXPECT_ID" "$OS"
 grep -q '^VARIANT="Workstation"' "$OS"
 echo "os-release OK ($EXPECT_NAME / $EXPECT_ID)"
+test -f "$ROOT/etc/yum.repos.d/coderic.repo"
+echo "coderic.repo OK"
+test -e "$ROOT/usr/share/backgrounds/codericos/wallpaper.svg" \
+  || test -e "$ROOT/usr/share/backgrounds/codericos/wallpaper.png"
+echo "coderic-logos OK"
+RPM_ROOT_ARGS=(--root "$ROOT")
+if [[ -d "$ROOT/usr/lib/sysimage/rpm" ]]; then
+  RPM_ROOT_ARGS=(--root "$ROOT" --dbpath /usr/lib/sysimage/rpm)
+elif [[ ! -d "$ROOT/var/lib/rpm" ]]; then
+  echo "No hay base RPM en el squashfs" >&2
+  exit 1
+fi
+rpm "${RPM_ROOT_ARGS[@]}" -q coderic-release coderic-repos coderic-logos
+echo "RPM coderic-* OK"

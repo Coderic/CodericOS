@@ -6,18 +6,36 @@ Su vida es Coderic Development. El diseño conceptual está en [diagramas/coderi
 
 No es ProdaricOS. No es el framework `prodaric-framework`. Las ediciones de empresa (Hub, Workstation, Kiosk, Server, Cloud) viven en [prodaric/ProdaricOS](https://github.com/prodaric/ProdaricOS).
 
-## Workstation (Hello World)
+## Workstation
 
-Primera imagen: estación de desarrollo con GNOME (base Fedora Workstation 45), `git` y `podman`. La identidad Hello World (`NAME=CodericOS`, `ID=codericos`) se escribe en el kickstart `%post`.
+Estación de desarrollo con GNOME (base Fedora Workstation 45), `git` y `podman`. El remix instala desde el canal DNF `coderic-release`, `coderic-repos` y `coderic-logos`.
 
-Los RPM de marca propios (`coderic-release`, `coderic-repos`, `coderic-logos`) y el canal DNF viven en [Coderic/coderic-packages](https://github.com/Coderic/coderic-packages), no en este repositorio.
+| Qué | Valor |
+| --- | --- |
+| Producto | CodericOS Workstation |
+| Archivo ISO | `CodericOS-Workstation-45.iso` |
+| Identidad del sistema (`os-release` / RPM) | `NAME=CodericOS`, `ID=codericos` |
+| Namespace de descarga (R2) | `coderic` → `download.coderic.org/coderic/45/Workstation/…` |
+
+`ID=codericos` es la identidad del SO. El path de publicación pública es `coderic`, no `codericos`.
+
+Los SPECS y el canal viven en [Coderic/coderic-packages](https://github.com/Coderic/coderic-packages), no en este repositorio.
+
+### Compose y verificación (dev)
+
+Requisitos: Fedora 45 netinst en `/var/tmp/fedora-45-netinst.iso`, `livemedia-creator`, red y sudo. La ISO se genera en local; **no se publica**.
 
 ```bash
-./scripts/compose-workstation.sh
-./scripts/verify-iso.sh out/CodericOS-Workstation-45-HelloWorld.iso
+CODERIC_LOCAL_REPO=/var/tmp/coderic-packages-compose/pages/45/x86_64 \
+  ./scripts/compose-workstation.sh
+./scripts/verify-iso.sh out/CodericOS-Workstation-45.iso
+CODERIC_LOCAL_REPO=/var/tmp/coderic-packages-compose/pages/45/x86_64 \
+  ./scripts/install-qemu.sh
 ```
 
-La ISO queda en `out/` (ignorada por git) y en `/var/tmp/codericos-compose/`.
+- Compose: ISO `out/CodericOS-Workstation-45.iso` (ignorada por git) y trabajo en `/var/tmp/codericos-compose/`. `CODERIC_LOCAL_REPO` sirve RPM locales al guest qemu cuando el canal público aún no los tiene.
+- `verify-iso.sh`: os-release, `coderic.repo`, logos y RPM en el squashfs.
+- `install-qemu.sh`: Anaconda con netinst + `kickstart/install-disk.ks` → `out/CodericOS-dev.qcow2` (Anaconda no toma kickstart desde ISO live).
 
 ## Repositorio DNF
 
@@ -31,4 +49,4 @@ Fuentes y CI del canal: [Coderic/coderic-packages](https://github.com/Coderic/co
 
 ## Estado
 
-Hello World Workstation en composición. Repo DNF en [coderic-packages](https://github.com/Coderic/coderic-packages).
+Remix Workstation con canal DNF integrado en el kickstart. Compose, verify e install-qemu en modo dev (ISO local, sin publicación).
