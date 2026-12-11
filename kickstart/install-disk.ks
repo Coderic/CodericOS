@@ -43,7 +43,7 @@ coderic-logos
 %post
 rpm -q coderic-release coderic-repos coderic-logos
 rpm -q fedora-logos && exit 1 || true
-test -f /usr/share/codericos/pixmaps/logo-gdm.svg
+test -f /usr/share/coderic/pixmaps/logo-gdm.svg
 test -f /usr/share/plymouth/themes/spinner/watermark.png
 grep -E '^(NAME|ID|VARIANT)=' /usr/lib/os-release
 command -v git

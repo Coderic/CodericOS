@@ -3,7 +3,7 @@
 # Anaconda no admite kickstart desde ISO live; se usa el netinst de Fedora.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-COMPOSE_DIR="${COMPOSE_DIR:-/var/tmp/codericos-compose}"
+COMPOSE_DIR="${COMPOSE_DIR:-/var/tmp/coderic-compose}"
 OUT_DIR="$ROOT/out"
 BOOT_ISO="${BOOT_ISO:-/var/tmp/fedora-45-netinst.iso}"
 QCOW="${QCOW:-$OUT_DIR/CodericOS-dev.qcow2}"
@@ -15,7 +15,7 @@ CODERIC_HTTP_PORT="${CODERIC_HTTP_PORT:-8766}"
 DISK_GB="${DISK_GB:-25}"
 RAM_MB="${RAM_MB:-4096}"
 CPUS="${CPUS:-2}"
-EXPECT_NAME="${EXPECT_NAME:-CodericOS}"
+EXPECT_NAME="${EXPECT_NAME:-Coderic OS}"
 EXPECT_ID="${EXPECT_ID:-coderic}"
 if [[ ! -f "$BOOT_ISO" ]]; then
   echo "Falta netinst: $BOOT_ISO" >&2
@@ -86,7 +86,7 @@ LOG="$COMPOSE_DIR/qemu-install.log"
 echo "Arranque qemu (netinst) → $QCOW (log: $LOG)"
 set +e
 qemu-system-x86_64 \
-  -name codericos-install \
+  -name coderic-install \
   -machine q35,accel=kvm:tcg \
   -cpu host \
   -m "$RAM_MB" \
